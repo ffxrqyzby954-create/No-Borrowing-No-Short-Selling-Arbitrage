@@ -1,0 +1,293 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\co}{\preceq_{\mathrm{cx}}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\SSM}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\NWZ}{Nutz, Wang and Zhang\xspace}
+\newcommand{\sectiontitle}[1]{\section{#1}}
+\newcommand{\AW}{\mathcal{AW}_1}
+\title[Arbitrage without borrowing or short selling]{A finite-date test for arbitrage without borrowing or short selling}
+\author{Zhouding Liu}
+\date{Preliminary Research Draft, December 31, 2026}
+\subjclass[2020]{91G10, 60G07}
+\keywords{Long-only trading, no borrowing, finite variation, arbitrage, continuous prices,
+dynamic programming}
+\begin{document}
+\begin{abstract}
+For a strictly positive continuous adapted price, we characterize absence
+of arbitrage by finite-date trading problems with vanishing initial cash.
+The continuous strategy must have finite variation, with nonnegative
+cash and shares at all times. Under a fixed bound on turnover the limiting
+value is attained by a zero-capital strategy. The proof uses convex
+combinations of buy and sell measures and requires no moment or
+semimartingale assumption on the price. A deterministic family with
+infinite variation illustrates a sharp transition between the two cases.
+\end{abstract}
+\maketitle
+
+\section{The price and the finite-date test}
+
+A trader with no cash, no shares and no access to credit cannot make a
+first purchase. This observation rules out arbitrage with finitely many
+trades. It leaves open the possibility of a sequence of purchases
+accumulating at the initial time. Lukkarinen and Pakkanen
+\cite[Open Question 2.14 in the preprint]{LP} ask for conditions excluding
+such arbitrage for general continuous prices and adapted strategies of
+finite variation. We give a necessary and sufficient test in terms of
+a sequence of conditional expectations and one-dimensional maximizations.
+
+Fix $T>0$ and a strictly positive continuous adapted process $S$ on a
+filtered probability space. Cash earns zero interest. Holdings $\phi$
+are adapted, left continuous with right limits, of finite variation and
+satisfy $\phi_0=0$. All path conditions are almost sure. At zero capital
+write
+\[
+ V_t=\int_0^t\phi_u\dd S_u,\qquad \psi_t=V_t-S_t\phi_t .
+\]
+The integral exists by Riemann--Stieltjes integration by parts.
+We require $\psi_t,\phi_t\ge0$ at all times. An arbitrage has
+$\Pp(V_u>0)>0$ at some $0<u\le T$.
+Let $g(x)=\min(x,1)$ on $\R_+$ and let
+$U$ denote the supremum of $\E g(V_T)$ with the additional restriction
+$\operatorname{Var}_{[0,T]}(\phi)\le1$, where variation counts shares traded.
+
+Take deterministic partitions $\Pi_n$ with mesh $d_n\to0$.
+On one partition $0=t_0<\cdots<t_N=T$ use a state $(c,h,b)\in\R_+^3$
+of cash, shares and remaining turnover. At $t_i<T$ the admissible net buy
+is in the interval
+\[
+ I_i(c,h,b)=[-\min(h,b),\min(c/S_{t_i},b)].
+\]
+Set
+\begin{equation}\label{eq:dp}
+\begin{aligned}
+ L_N(c,h,b)&=g(c+hS_T),\\
+ H_i(c,h,b)&=\E[L_{i+1}(c,h,b)\mid\mathcal F_{t_i}],\\
+ L_i(c,h,b)&=\max_{\delta\in I_i(c,h,b)}
+ H_i(c-S_{t_i}\delta,h+\delta,b-|\delta|),\\
+ J_n(e)&=\E L_0(e,0,1).
+\end{aligned}
+\end{equation}
+The functions are random, so the recursion uses the given information
+even when it exceeds the price filtration. Define
+$\omega_S(d)=\sup_{|t-u|\le d}|S_t-S_u|$.
+
+\begin{theorem}\label{th:main}
+Let $e_n>0$ be deterministic, tending to zero with
+$\Pp(\omega_S(d_n)>e_n)\to0$. Then
+\begin{equation}\label{eq:value}
+ U=\lim_{e\downarrow0}\sup_n J_n(e)=\lim_n J_n(e_n),
+\end{equation}
+and the supremum defining $U$ is attained. Arbitrage without borrowing
+or short selling is excluded if and only if the limit is zero.
+One possible choice is $e_n=\sqrt{\E[1\wedge\omega_S(d_n)]}+1/n$.
+\end{theorem}
+
+The theorem only requires finite-date controls in each test. It does
+not say that one fixed grid suffices. For a deterministic price the
+recursion reduces to a linear program. Split each $\delta_i$ into
+$p_i-q_i$ with $p_i,q_i\ge0$, require $\sum_i(p_i+q_i)\le1$, and impose
+$\sum_{i\le j}\delta_i\ge0$ and $e-\sum_{i\le j}S_{t_i}\delta_i\ge0$
+for each prefix. Maximize $z\in[0,1]$ subject to
+$z\le e+\sum_i(S_T-S_{t_i})\delta_i$. Simultaneous buying and selling
+only uses up turnover.
+
+\section{Approximation in both directions}
+
+\paragraph{The recursion.}
+In \eqref{eq:dp} all functions take values in $[0,1]$ and admit versions
+continuous in the state. Indeed, given such an $L_{i+1}$, take the
+conditional expectation on rational states in each integer box. Differences
+at distance at most $\eta$ are bounded by the conditional expectation of
+the modulus of continuity on the box. For $\eta\downarrow0$ along a
+sequence this bound vanishes almost surely by conditional bounded
+convergence. Extend from the dense set on all boxes simultaneously.
+Evaluation at an $\mathcal F_{t_i}$-measurable random state commutes
+with this conditioning, by approximation with simple states. Parametrize
+$I_i$ by convex combinations of its endpoints. Maximization over $[0,1]$
+preserves continuity and equals the supremum over rational parameters.
+Selecting the first rational parameter within any prescribed positive
+tolerance gives an adapted decision. Backward induction with arbitrarily
+small tolerances identifies $J_n(e)$ with the supremum over the grid
+strategies. This value is nondecreasing in $e$.
+
+\paragraph{Discretization.}
+For any admissible $\phi$ with variation at most one write
+$\phi_t=\mu([0,t))$ with a signed measure $\mu$ of total variation at most
+one, taking $\mu(\{T\})=0$. Then
+$\psi_t=-\int_{[0,t)}S_u\,\mu(\dd u)$ and $V$ is continuous.
+Start with cash $e$ and at $t_i<T$ propose to hold $\phi_{t_i}$.
+If a purchase would make cash negative, refuse it and make no further
+trades. This rule is adapted and respects turnover and holdings.
+On $\{\omega_S(d_n)\le e\}$ no refusal occurs. Indeed at every date
+the proposed prefix cash differs from $e+\psi_{t_i}$ by at most
+\[
+ \sum_{j=1}^i\int_{[t_{j-1},t_j)}|S_{t_j}-S_u|\,|\mu|(\dd u)
+ \le\omega_S(d_n).
+\]
+The same bound holds for the difference of terminal wealth and $e+V_T$,
+by including a hypothetical adjustment at $T$ that leaves marked wealth
+unchanged. Since $g$ is bounded, increasing and Lipschitz, this proves
+$\liminf_n J_n(e_n)\ge U$ and $\sup_nJ_n(e)\ge U$ for each fixed $e>0$.
+
+\begin{lemma}\label{lem:close}
+Given any sequence of admissible grid strategies with turnover at most
+one, initial cash $a_k\to0$ and terminal wealth $W_k$, there exists
+a zero-capital strategy with variation at most one and
+$\E g(V_T)\ge\limsup_k\E g(W_k)$.
+\end{lemma}
+
+\begin{proof}
+Pass to a subsequence attaining the limsup in the limit.
+Represent net trades by the signed atomic measure $\mu_k$ assigning
+the chosen amount to each trading date. Then for every $t$,
+\[
+ \mu_k([0,t])\ge0,\qquad a_k-\int_{[0,t]}S_u\,\mu_k(\dd u)\ge0,\qquad
+ W_k=a_k+\int_{[0,T]}(S_T-S_u)\,\mu_k(\dd u).
+\]
+The convex combinations used below have deterministic coefficients.
+Choose a countable dense sequence $(f_j)_{j\ge1}$ in the unit ball of
+$C[0,T]$ and encode the Jordan parts of $\mu_k$ by
+\[
+ \left(2^{-j}\int f_j\dd\mu_k^+,\,2^{-j}\int f_j\dd\mu_k^-\right)_{j\ge1}
+ \in L^2(\Omega;\ell^2(\mathbb N;\R^2)).
+\]
+The sequence is bounded and has a weakly convergent subsequence.
+Mazur's lemma gives finite convex combinations of successive tails
+within $2^{-k}$ of the weak limit in norm. Summability of squared
+errors implies almost sure convergence in $\ell^2$.
+
+Write $\nu_k^\pm$ for these combinations of $\mu_j^\pm$, $\nu_k$ for
+their difference and $b_k$ for the combined initial cash.
+The positive measures $\nu_k^+,\nu_k^-$ have combined mass at most one.
+Convergence on the dense set implies convergence against every continuous
+function on each path outside a single null set. By the Riesz representation
+theorem the limits are positive measures $\nu^+,\nu^-$ of combined mass
+at most one. Write $\nu=\nu^+-\nu^-$. No mutual singularity is required.
+
+Set $\phi_t=\nu([0,t))$. To see adaptedness, approximate $\ind_{[0,t)}$
+pointwise by deterministic continuous functions in $[0,1]$ vanishing
+on $[t,T]$. Integrating each against $\nu_k$ only uses trades known by
+time $t$. First taking $k\to\infty$ and then the cutoff limit gives an
+$\mathcal F_t$-measurable version. On a filtration without completeness,
+use successive upper limits of these same bounded random variables
+at each $t$. This prescription agrees with the measure formula for
+all $t$ outside the same null set. The paths are left continuous with
+right limits and variation at most one.
+
+Pathwise, take any $r\in(0,T)$ that is an atom of neither limit measure.
+Weak convergence of the two positive measures separately and continuity
+of $S$ give convergence of both the mass and the price integral on
+$[0,r]$. Prefix constraints for the convex combinations and $b_k\to0$
+therefore give $\nu([0,r])\ge0$ and $-\int_{[0,r]} S_u\,\nu(\dd u)\ge0$.
+Such $r$ are dense. Increasing $r$ to each $t\in(0,T]$ shows that
+shares and cash on $[0,t)$ are nonnegative. Decreasing $r$ to zero gives
+$\nu(\{0\})\ge0$ and $-S_0\nu(\{0\})\ge0$, hence no initial transfer.
+
+The combined terminal wealth converges pathwise to
+$\int_{[0,T]}(S_T-S_u)\,\nu(\dd u)=V_T$ by continuity.
+An atom at $T$ contributes zero. Concavity of $g$ gives a lower bound
+on the combined expected reward by the corresponding convex combination
+of expected rewards. Bounded convergence proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Apply Lemma~\ref{lem:close} to strategies within $1/k$ of $\sup_nJ_n(1/k)$.
+Together with discretization this proves the first equality and attainment.
+Applying the lemma to strategies within $1/n$ of $J_n(e_n)$ gives the
+second equality. The displayed choice of $e_n$ works by continuity,
+bounded convergence and Markov's inequality.
+
+If an arbitrage has positive wealth with positive probability at time
+$u$, hold the shares and cash at $u$ fixed thereafter. Strict positivity
+of $S_T$ preserves positivity of wealth on that event.
+For an integer $K>0$, freeze the resulting holdings at the infimum
+of times when their cumulative variation exceeds $K$, using $T$ if
+there is no such time. Cumulative variation is adapted and left
+continuous, so variation up to the freezing time is at most $K$.
+For each $t$ the freezing time capped at $t$ is $\mathcal F_t$-measurable
+by testing strict crossing before $t$ at rational times. Evaluation of
+holdings there is adapted by approximation from the left. Freezing
+preserves the constraints. For some finite $K$ the positive terminal
+event still has positive probability, since variation is finite almost
+surely. Scaling by $1/K$ yields $U>0$. Conversely $U>0$ gives an
+arbitrage at $T$.
+\end{proof}
+
+\section{An infinite-variation example}
+Let $T=1$, $s,c>0$, $t_n=1/n$ and $S_0=S_{t_n}=s$. On each interval
+$[t_{n+1},t_n]$, let $S$ rise linearly to $s+c/n$ at the midpoint and
+fall linearly back to $s$. This deterministic continuous price has infinite
+variation for every $c>0$, so in its natural filtration it is not a
+semimartingale.
+\begin{proposition}
+This market admits arbitrage if and only if $c>s$.
+\end{proposition}
+\begin{proof}
+Write $p=c/s$ and $w_n=V_{t_n}$. On each rise,
+$\dd(V/S)=(\phi S-V)S^{-2}\dd S\le0$, and on each fall $\dd V\le0$.
+Thus $w_n\le(1+p/n)w_{n+1}$. If wealth ever becomes positive, freeze
+the holdings then, so that $w_1>0$. Iteration gives
+$w_{n+1}\ge Cw_1 n^{-p}$ for some $C>0$. But integration by parts,
+using the equal endpoint prices, gives
+\[
+ |w_n-w_{n+1}|\le(c/n)\operatorname{Var}_{[t_{n+1},t_n]}(\phi).
+\]
+Since $w_n\to0$, summation yields
+$\sum_n w_n\le\sum_j j|w_j-w_{j+1}|<\infty$. Hence $p>1$ is necessary.
+
+If $p>1$, set $w_1=1$ and $w_{n+1}=\prod_{j=1}^n(1+p/j)^{-1}$.
+The difference $\log(1+p/j)-p/j$ is absolutely summable, so
+$w_{n+1}=O(n^{-p})$. Hold $w_{n+1}/s$ shares from just after $t_{n+1}$
+through the midpoint of each interval and zero otherwise. This gives
+left-continuous holdings of variation $2\sum_nw_{n+1}/s<\infty$.
+Each rise earns $w_n-w_{n+1}$. The cumulative gain through $t_n$ is
+therefore $w_n$, by telescoping from the limit zero at the origin.
+Cash is zero during each rise and $w_n$ after the sale. This is a
+self-financing strategy with zero initial wealth and terminal wealth one.
+\end{proof}
+\begin{thebibliography}{9}
+\bibitem{LP} J.~Lukkarinen and M.~S.~Pakkanen, \emph{Arbitrage without
+borrowing or short selling?}, Math. Financ. Econ. \textbf{11} (2017),
+263--274. \href{https://arxiv.org/abs/1604.07690v2}{arXiv:1604.07690v2}.
+\end{thebibliography}
+\end{document}
